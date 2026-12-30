@@ -1,5 +1,5 @@
 {% set name = "libsemigroups_pybind11" %}
-{% set version = "1.4.5" %}
+{% set version = "1.5.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/libsemigroups_pybind11-{{ version }}.tar.gz
-  sha256: 876d2a533d9d168c6bb4617065e70d69d9617c1ab0cfc049ea0aca62e39377a9
+  sha256: 4e6c2fb2955838712abcdfcac2cb7be50cae4ba6fbc14b78c2c7b9537e673f21
 
 build:
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
