@@ -11,8 +11,8 @@ source:
 
 build:
   script:
-    # Keep long branch stubs within reach to avoid R_PPC64_REL24 overflows.
-    - export LDFLAGS="${LDFLAGS} -Wl,--stub-group-size=0x1000000"  # [ppc64le]
+    # Prevent ld from replacing indirect calls with out-of-range PowerPC branches.
+    - export LDFLAGS="${LDFLAGS} -Wl,--no-inline-optimize"  # [ppc64le]
     - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
   skip: true  # [win]
