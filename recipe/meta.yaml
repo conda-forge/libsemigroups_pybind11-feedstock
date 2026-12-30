@@ -10,7 +10,10 @@ source:
   sha256: 4e6c2fb2955838712abcdfcac2cb7be50cae4ba6fbc14b78c2c7b9537e673f21
 
 build:
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script:
+    # Keep long branch stubs within reach to avoid R_PPC64_REL24 overflows.
+    - export LDFLAGS="${LDFLAGS} -Wl,--stub-group-size=0x1000000"  # [ppc64le]
+    - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
   skip: true  # [win]
 
