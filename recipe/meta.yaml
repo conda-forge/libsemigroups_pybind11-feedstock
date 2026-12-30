@@ -11,8 +11,7 @@ source:
 
 build:
   script:
-    # Prevent ld from replacing indirect calls with out-of-range PowerPC branches.
-    - export LDFLAGS="${LDFLAGS} -Wl,--no-inline-optimize"  # [ppc64le]
+    - export LDFLAGS="${LDFLAGS} -Wl,--section-ordering-file=${RECIPE_DIR}/ppc64le.ld"  # [ppc64le]
     - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
   skip: true  # [win]
