@@ -60,6 +60,8 @@ jobs:
         vm_image: macOS-15
   timeoutInMinutes: 360
   variables:
+  - name: CONDA_ALWAYS_COPY
+    value: 'true'
   - group: anaconda-org
 
   steps:

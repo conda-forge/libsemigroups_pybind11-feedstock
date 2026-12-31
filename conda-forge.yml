@@ -1,3 +1,9 @@
+azure:
+  settings_osx:
+    variables:
+      # Only Intel macOS runs on Azure. Avoid dyld resolving hardlinked tools
+      # relative to the package cache instead of the build environment.
+      CONDA_ALWAYS_COPY: 'true'
 build_platform:
   linux_ppc64le: linux_64
 conda_build:
